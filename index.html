@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZYN HUB - Mini Games</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0b12;
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-hover: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 242, 254, 0.1), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(79, 172, 254, 0.1), transparent 25%);
+            overflow: hidden;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header h1 {
+            font-size: 4em;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            color: #888;
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+
+        .games-grid {
+            display: flex;
+            gap: 30px;
+            padding: 20px;
+            max-width: 1200px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            width: 350px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            color: white;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.05),
+                transparent
+            );
+            transition: left 0.5s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            background: var(--card-hover);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5),
+                        0 0 20px rgba(0, 242, 254, 0.2);
+        }
+
+        .game-card:hover::before {
+            left: 100%;
+        }
+
+        .game-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .game-card:hover .game-icon {
+            transform: scale(1.1);
+        }
+
+        .game-title {
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .game-desc {
+            color: #aaa;
+            line-height: 1.6;
+            font-size: 1.1em;
+        }
+
+        .skins-container {
+            margin-top: 50px;
+            text-align: center;
+            animation: fadeInUp 1.2s ease-out;
+            background: var(--card-bg);
+            padding: 20px 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .skins-container h2 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .skin-selector {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .skin-option {
+            padding: 10px 20px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(0,0,0,0.2);
+        }
+        
+        .skin-option:hover {
+            border-color: var(--secondary);
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .skin-option.active {
+            border-color: var(--primary);
+            background: rgba(0, 242, 254, 0.2);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Abstract shapes in background */
+        .shape {
+            position: absolute;
+            filter: blur(50px);
+            z-index: -1;
+            opacity: 0.5;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: rgba(0, 242, 254, 0.2);
+            border-radius: 50%;
+            top: -100px;
+            left: -100px;
+        }
+
+        .shape-2 {
+            width: 400px;
+            height: 400px;
+            background: rgba(79, 172, 254, 0.15);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            bottom: -150px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(30px) rotate(10deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+
+    <div class="header">
+        <h1>ZYN HUB</h1>
+        <p>Select a Mini-Game to Play</p>
+    </div>
+
+    <div class="games-grid">
+        <a href="parkour.html" class="game-card">
+            <span class="game-icon">🏃</span>
+            <h2 class="game-title">3D Parkour</h2>
+            <p class="game-desc">Test your agility and timing across treacherous floating platforms. Don't look down.</p>
+        </a>
+
+        <a href="labyrinth.html" class="game-card">
+            <span class="game-icon">🏛️</span>
+            <h2 class="game-title">Labyrinth</h2>
+            <p class="game-desc">Navigate through a realistic, procedurally generated 3D maze to find the exit.</p>
+        </a>
+    </div>
+
+    <div class="skins-container">
+        <h2>Select Skin</h2>
+        <div class="skin-selector">
+            <div class="skin-option active" data-skin="default">
+                <h3>Default Guy</h3>
+                <p style="font-size: 0.8em; color: #888;">Blue Jeans, Black Jacket</p>
+            </div>
+            <div class="skin-option" data-skin="rasha">
+                <h3>Rasha</h3>
+                <p style="font-size: 0.8em; color: #888;">Pink Top, White Skirt</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Setup skins logic
+        const skinOptions = document.querySelectorAll('.skin-option');
+        
+        // Load saved skin
+        const savedSkin = localStorage.getItem('zyn_skin') || 'default';
+        
+        skinOptions.forEach(opt => {
+            if (opt.dataset.skin === savedSkin) {
+                opt.classList.add('active');
+            } else {
+                opt.classList.remove('active');
+            }
+            
+            opt.addEventListener('click', () => {
+                skinOptions.forEach(o => o.classList.remove('active'));
+                opt.classList.add('active');
+                localStorage.setItem('zyn_skin', opt.dataset.skin);
+            });
+        });
+        
+        // Ensure default is set if first time
+        if (!localStorage.getItem('zyn_skin')) {
+            localStorage.setItem('zyn_skin', 'default');
+        }
+    </script>
+</body>
+</html>

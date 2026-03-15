@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Parkour - ZYN HUB</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Import maps polyfill -->
+    <script async src="https://unpkg.com/es-module-shims@1.6.3/dist/es-module-shims.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.150.1/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.150.1/examples/jsm/"
+        }
+      }
+    </script>
+</head>
+<body>
+    <div id="ui-layer">
+        <div id="top-left-info">
+            <h1>ZYN HUB</h1>
+            <p>Owner: Korean Mom</p>
+            <p id="level-display">Level: 1</p>
+            <p id="death-display">Deaths: 0</p>
+        </div>
+        
+        <a href="index.html" style="position: absolute; top: 20px; right: 20px; z-index: 1000; padding: 10px 20px; background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; text-decoration: none; font-family: 'Outfit', sans-serif; backdrop-filter: blur(5px);">Back to Menu</a>
+
+        <div id="crosshair">+</div>
+        
+        <!-- Music Player -->
+        <div id="music-player">
+            <span>🎵 Eminem - Without Me</span>
+            <button id="play-music-btn">▶ Play</button>
+            <button id="mute-music-btn" class="hidden">🔇 Mute</button>
+            <audio id="bg-music" loop>
+                <!-- Expecting the user to place the file here named bgmusic.mp3 -->
+                <source src="bgmusic.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+        
+        <!-- Mobile Controls -->
+        <div id="mobile-controls">
+            <div id="joystick-zone">
+                <div id="joystick-base">
+                    <div id="joystick-stick"></div>
+                </div>
+            </div>
+            <div id="look-zone"></div>
+            <div id="jump-button">JUMP</div>
+        </div>
+        
+        <!-- Screens -->
+        <div id="menu-screen" class="overlay-screen">
+            <h1 id="menu-title">3D PARKOUR</h1>
+            <p style="font-size: 1.2em; margin-top: 10px; color: #fff;">Click anywhere to start</p>
+            <p style="margin-top: 20px; font-size: 0.9em; color:#aaa;">Movement: WASD or Arrows | Jump: SPACE | Look: Mouse</p>
+            <p id="level-indicator" style="margin-top: 30px; color: #00f2fe; font-weight: bold; font-size: 1.5em; letter-spacing: 2px;">Level 1</p>
+        </div>
+        
+        <div id="death-screen" class="overlay-screen hidden">
+            <h1 style="color: #ff4757; font-size: 5em; text-shadow: 0 0 30px #ff4757;">YOU DIED</h1>
+            <p style="font-size: 1.5em; margin-top: 10px;">Click to respawn</p>
+        </div>
+
+        <div id="win-screen" class="overlay-screen hidden">
+            <h1 style="color: #2ed573; font-size: 5em; text-shadow: 0 0 30px #2ed573;">LEVEL CLEARED!</h1>
+            <p style="font-size: 1.5em; margin-top: 10px;">Click to proceed to the next jump</p>
+        </div>
+    </div>
+    
+    <script type="module" src="game.js"></script>
+</body>
+</html>
